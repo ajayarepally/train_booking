@@ -1,0 +1,27 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home</title>
+</head>
+<body>
+    <nav style="display: flex; justify-content:space-around;align-items: center; background-color:cadetblue;">
+        <h1>Optim_Works</h1>
+        <div>
+            <a href="{% url 'login_page' %}">Login</a>
+            <a href="{% url 'register_page' %}">Register</a>
+        </div>
+    </nav>
+    <div>
+        {% for i in train %}
+            <ul>
+                <h1>{{i.name}}</h1>
+                <p>{{i.start}} - {{i.destination}}</p>
+                <li>{{i.availability}}</li>
+            </ul>
+        {% endfor %}
+    </div>
+</body>
+</html>
